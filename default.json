@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Colin's shared Renovate rules: Renovate opens every update pull request, Dependabot only supplies alerts.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver"],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": {
+    "osvVulnerabilitySummary": "unresolved"
+  },
+  "lockFileMaintenance": {
+    "description": "Ranged and indirect packages only move through a lock refresh.",
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Lock file refreshes and pins carry no release time, so the 3-day wait would hold them forever.",
+      "matchUpdateTypes": ["lockFileMaintenance", "pin", "pinDigest"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "An Action's re-pushed tag ages from its original release, so the wait never holds it. Actions are pinned to exact versions, so a digest update is only ever a moved tag, and it waits for Colin.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "automerge": false
+    }
+  ]
+}
