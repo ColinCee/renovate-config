@@ -5,6 +5,7 @@
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": false,
+  "rebaseWhen": "conflicted",
   "minimumReleaseAge": "3 days",
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
