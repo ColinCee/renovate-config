@@ -36,8 +36,21 @@
       "groupName": null
     },
     {
-      "description": "A major Action merges like any other update once checks pass. Other majors wait for Colin.",
-      "matchManagers": ["!github-actions"],
+      "description": "Major Actions and development tools merge once checks pass. Other majors wait for Colin.",
+      "matchManagers": ["!github-actions", "!npm", "!pep621"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "What an app runs on waits.",
+      "matchManagers": ["npm", "pep621"],
+      "matchDepTypes": ["!devDependencies", "!dependency-groups"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Types must match the version they describe, and Tailwind can change how a page looks with every check green.",
+      "matchPackageNames": ["@types/**", "tailwindcss", "@tailwindcss/**"],
       "matchUpdateTypes": ["major"],
       "automerge": false
     },
@@ -47,6 +60,11 @@
       "matchDepTypes": ["!action", "!workflow"],
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      "description": "A hacked Action could reach the secrets a deploy holds, so it gets longer to be caught.",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "Lock file refreshes and pins carry no release time, so the 3-day wait would hold them forever.",
