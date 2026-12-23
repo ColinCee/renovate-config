@@ -7,6 +7,7 @@
   "platformAutomerge": false,
   "rebaseWhen": "conflicted",
   "minimumReleaseAge": "3 days",
+  "prHourlyLimit": 0,
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "osvVulnerabilitySummary": "unresolved"
@@ -18,6 +19,32 @@
   },
   "packageRules": [
     {
+      "description": "Renovate merges one pull request per repo per run, about every 4 hours, so separate ones queue for days. Docker images stay apart, as each one deploys.",
+      "matchManagers": ["npm", "pep621", "mise"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest"],
+      "groupName": "non-major dependencies"
+    },
+    {
+      "description": "Apart from the rest: Colin's GitHub logins for agents and phone cannot merge a workflow change, only Renovate can.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "A new Python can lack wheels, which would hold back every other update.",
+      "matchDepNames": ["python"],
+      "groupName": null
+    },
+    {
+      "description": "A major Action merges like any other update once checks pass. Other majors wait for Colin.",
+      "matchManagers": ["!github-actions"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Workflows also name runner images, containers and tool versions, whose majors wait like the rest.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["!action", "!workflow"],
       "matchUpdateTypes": ["major"],
       "automerge": false
     },
@@ -29,8 +56,17 @@
     {
       "description": "An Action's re-pushed tag ages from its original release, so the wait never holds it. Actions are pinned to exact versions, so a digest update is only ever a moved tag, and it waits for Colin.",
       "matchManagers": ["github-actions"],
+      "matchPackageNames": ["!ColinCee/homelab"],
       "matchUpdateTypes": ["digest"],
       "automerge": false
+    },
+    {
+      "description": "Colin's own Action follows main, which has no release time to wait for and moves many times a day.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["ColinCee/homelab"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": "0 days",
+      "schedule": ["before 6am on monday"]
     }
   ]
 }
