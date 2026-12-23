@@ -31,6 +31,11 @@
       "groupName": "GitHub Actions"
     },
     {
+      "description": "A new Biome can format or lint code differently, which fails CI until someone applies it, so it must not hold back the other updates.",
+      "matchPackageNames": ["@biomejs/biome"],
+      "groupName": null
+    },
+    {
       "description": "A new Python can lack wheels, which would hold back every other update.",
       "matchDepNames": ["python"],
       "groupName": null
